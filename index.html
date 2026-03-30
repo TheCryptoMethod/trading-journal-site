@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TradeJournal - Master Your Trades, Track Your Progress</title>
+    <meta name="description" content="TradeJournal is a modern trading journal designed to give you clarity and an edge in the markets. Track, analyze, and improve your trading performance.">
+    <meta name="keywords" content="trading journal, trade tracker, trading analysis, trading software, SaaS, stock market, forex, crypto, options">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tradejournal.com/"> <!-- Replace with actual URL -->
+    <meta property="og:title" content="TradeJournal - Master Your Trades, Track Your Progress">
+    <meta property="og:description" content="A modern trading journal designed to give you clarity and an edge in the markets. Track, analyze, and improve your trading performance.">
+    <meta property="og:image" content="https://www.tradejournal.com/og-image.jpg"> <!-- Replace with actual image URL -->
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.tradejournal.com/"> <!-- Replace with actual URL -->
+    <meta property="twitter:title" content="TradeJournal - Master Your Trades, Track Your Progress">
+    <meta property="twitter:description" content="A modern trading journal designed to give you clarity and an edge in the markets. Track, analyze, and improve your trading performance.">
+    <meta property="twitter:image" content="https://www.tradejournal.com/twitter-image.jpg"> <!-- Replace with actual image URL -->
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. Design System Variables */
+        :root {
+            /* Colors */
+            --color-background: #1A1A1A;
+            --color-primary: #00C896;
+            --color-secondary: #2C3E50;
+            --color-accent: #FF8C00;
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: #E0E0E0;
+            --color-border: #333333;
+            --color-success: #28A745;
+            --color-error: #DC3545;
+
+            /* Typography */
+            --font-heading: 'Inter', sans-serif;
+            --font-body: 'Roboto', sans-serif;
+
+            /* Font Sizes (Desktop) */
+            --font-size-h1-desktop: 48px;
+            --font-size-h2-desktop: 36px;
+            --font-size-h3-desktop: 28px;
+            --font-size-h4-desktop: 22px;
+            --font-size-body-lg-desktop: 18px;
+            --font-size-body-medium-desktop: 16px;
+            --font-size-body-small-desktop: 14px;
+            --font-size-caption-desktop: 12px;
+
+            /* Spacing Scale */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 32px;
+            --spacing-xl: 64px;
+            --spacing-xxl: 128px;
+
+            /* Border Radius */
+            --border-radius-sm: 4px;
+            --border-radius-md: 8px;
+            --border-radius-lg: 12px;
+            --border-radius-full: 50%;
+
+            /* Shadow Styles */
+            --shadow-sm: 0px 1px 3px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0px 4px 10px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0px 8px 20px rgba(0, 0, 0, 0.5);
+            --shadow-card-hover: 0px 6px 15px rgba(0, 0, 0, 0.5);
+            --shadow-input-focus: 0 0 0 2px rgba(0, 200, 150, 0.3);
+        }
+
+        /* 2. Global Styles & Resets */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body-medium-desktop); /* Default for desktop */
+            line-height: 1.6;
+            color: var(--color-text-secondary);
+            background-color: var(--color-background);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden; /* Prevent horizontal scroll from animations */
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #00A67A; /* Slightly darker primary */
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, textarea, select {
+            font-family: inherit;
+            font-size: inherit;
+            color: inherit;
+            background: none;
+            border: none;
+            outline: none;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-text-primary);
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+        }
+
+        h1 { font-size: var(--font-size-h1-desktop); font-weight: 700; }
+        h2 { font-size: var(--font-size-h2-desktop); font-weight: 700; }
+        h3 { font-size: var(--font-size-h3-desktop); font-weight: 600; }
+        h4 { font-size: var(--font-size-h4-desktop); font-weight: 600; }
+
+        /* Responsive Font Sizes (Mobile First) */
+        /* Mobile */
+        body { font-size: 14px; }
+        h1 { font-size: 28px; }
+        h2 { font-size: 24px; }
+        h3 { font-size: 20px; }
+        h4 { font-size: 18px; }
+        .body-large { font-size: 16px; }
+        .body-medium { font-size: 14px; }
+        .body-small { font-size: 12px; }
+        .caption { font-size: 11px; }
+
+        /* Tablet */
+        @media (min-width: 768px) {
+            body { font-size: 14px; }
+            h1 { font-size: 36px; }
+            h2 { font-size: 30px; }
+            h3 { font-size: 24px; }
+            h4 { font-size: 20px; }
+            .body-large { font-size: 16px; }
+            .body-medium { font-size: 14px; }
+            .body-small { font-size: 12px; }
+            .caption { font-size: 11px; }
+        }
+
+        /* Desktop */
+        @media (min-width: 1024px) {
+            body { font-size: var(--font-size-body-medium-desktop); }
+            h1 { font-size: var(--font-size-h1-desktop); }
+            h2 { font-size: var(--font-size-h2-desktop); }
+            h3 { font-size: var(--font-size-h3-desktop); }
+            h4 { font-size: var(--font-size-h4-desktop); }
+            .body-large { font-size: var(--font-size-body-lg-desktop); }
+            .body-medium { font-size: var(--font-size-body-medium-desktop); }
+            .body-small { font-size: var(--font-size-body-small-desktop); }
+            .caption { font-size: var(--font-size-caption-desktop); }
+        }
+
+        /* General Section Guidelines */
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: var(--spacing-md);
+            padding-right: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            padding-bottom: var(--spacing-md);
+        }
+
+        @media (min-width: 768px) {
+            .section-container {
+                padding-left: var(--spacing-lg);
+                padding-right: var(--spacing-lg);
+                padding-top: var(--spacing-lg);
+                padding-bottom: var(--spacing-lg);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .section-container {
+                padding-left: var(--spacing-xl);
+                padding-right: var(--spacing-xl);
+                padding-top: var(--spacing-xl);
+                padding-bottom: var(--spacing-xl);
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-md { margin-bottom: var(--spacing-md); }
+        .mb-lg { margin-bottom: var(--spacing-lg); }
+        .mb-xl { margin-bottom: var(--spacing-xl); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--border-radius-sm);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: var(--color-text-primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: #E67E00; /* Slightly darker accent */
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 1px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(0, 200, 150, 0.1);
+        }
+
+        .btn-teal {
+            background-color: var(--color-primary);
+            color: var(--color-text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-teal:hover {
+            background-color: #00A67A; /* Slightly darker primary */
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Scroll Reveal Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .scroll-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3. Header & Navigation */
+        .header {
+            background-color: var(--color-background);
+            padding: var(--spacing-md) 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h3-desktop); /* Adjust for header */
+            font-weight: 700;
+            color: var(--color-text-primary);
+            text-decoration: none;
+        }
+
+        @media (max-width: 767px) {
+            .logo { font-size: 20px; }
+        }
+
+        .nav-toggle {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+            z-index: 1001; /* Above nav menu */
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-text-primary);
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Hamburger to X animation */
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .main-nav {
+            display: none; /* Hidden by default on mobile */
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-background);
+            padding-top: var(--spacing-xxl);
+            align-items: center;
+            justify-content: center;
+            transform: translateX(100%);
+            transition: transform 0.4s ease-in-out;
+            z-index: 999;
+        }
+
+        .main-nav.active {
+            transform: translateX(0);
+            display: flex;
+        }
+
+        .main-nav ul {
+            text-align: center;
+        }
+
+        .main-nav li {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .main-nav a {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h3-desktop);
+            color: var(--color-text-primary);
+            font-weight: 600;
+            display: block;
+            padding: var(--spacing-sm) var(--spacing-md);
+        }
+
+        .main-nav a:hover {
+            color: var(--color-primary);
+        }
+
+        .main-nav .nav-cta {
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (min-width: 768px) {
+            .nav-toggle {
+                display: none;
+            }
+
+            .main-nav {
+                display: flex;
+                flex-direction: row;
+                position: static;
+                width: auto;
+                height: auto;
+                background-color: transparent;
+                padding-top: 0;
+                transform: translateX(0);
+            }
+
+            .main-nav ul {
+                display: flex;
+                align-items: center;
+                margin-right: var(--spacing-lg);
+            }
+
+            .main-nav li {
+                margin-bottom: 0;
+                margin-right: var(--spacing-md);
+            }
+
+            .main-nav li:last-child {
+                margin-right: 0;
+            }
+
+            .main-nav a {
+                font-size: var(--font-size-body-medium-desktop);
+                font-weight: 500;
+                padding: var(--spacing-xs) var(--spacing-sm);
+            }
+
+            .main-nav .nav-cta {
+                margin-top: 0;
+            }
+        }
+
+        /* 4. Hero Section */
+        .hero {
+            background-color: var(--color-background);
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .hero h1 {
+            margin-bottom: var(--spacing-md);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero .body-large {
+            max-width: 800px;
+            margin: var(--spacing-md) auto var(--spacing-lg) auto;
+            color: var(--color-text-secondary);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            justify-content: center;
+            align-items: center;
+            margin-top: var(--spacing-lg);
+        }
+
+        @media (min-width: 768px) {
+            .hero-actions {
+                flex-direction: row;
+            }
+        }
+
+        .hero-image-container {
+            margin-top: var(--spacing-xl);
+            display: none; /* Hidden on mobile/tablet */
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 400px; /* Placeholder height */
+            background-color: var(--color-secondary);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h3-desktop);
+            color: var(--color-primary);
+            text-align: center;
+            background-image: url('https://via.placeholder.com/800x400/2C3E50/00C896?text=Sleek+Trading+Dashboard'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-image-container {
+                display: block; /* Show on desktop */
+            }
+        }
+
+        /* 5. Features Section */
+        .features {
+            background-color: var(--color-background);
+        }
+
+        .features h2 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .features .body-large {
+            max-width: 800px;
+            margin: var(--spacing-md) auto var(--spacing-xl) auto;
+        }
+
+        .features-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+            grid-template-columns: 1fr; /* Mobile: 1 column */
+        }
+
+        @media (min-width: 768px) {
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr); /* Tablet: 2 columns */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr); /* Desktop: 3 columns */
+            }
+        }
+
+        .feature-card {
+            background-color: var(--color-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .feature-card-icon {
+            color: var(--color-primary);
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+            width: 48px; /* Ensure consistent size */
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-card h3 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .feature-card .body-medium {
+            color: var(--color-text-secondary);
+        }
+
+        /* 6. Pricing Section */
+        .pricing {
+            background-color: var(--color-background);
+        }
+
+        .pricing h2 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .pricing .body-large {
+            max-width: 800px;
+            margin: var(--spacing-md) auto var(--spacing-lg) auto;
+        }
+
+        .billing-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-xl);
+            gap: var(--spacing-md);
+        }
+
+        .billing-toggle-label {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body-medium-desktop);
+            color: var(--color-text-secondary);
+            transition: color 0.3s ease;
+        }
+
+        .billing-toggle-label.active {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: var(--color-border);
+            transition: 0.3s;
+            border-radius: var(--border-radius-full);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: var(--color-text-primary);
+            transition: 0.3s;
+            border-radius: var(--border-radius-full);
+        }
+
+        input:checked + .slider {
+            background-color: var(--color-primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(30px);
+        }
+
+        .pricing-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+            grid-template-columns: 1fr; /* Mobile: 1 column */
+        }
+
+        @media (min-width: 768px) {
+            .pricing-grid {
+                grid-template-columns: repeat(1, 1fr); /* Tablet: 1 column */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: repeat(3, 1fr); /* Desktop: 3 columns */
+            }
+        }
+
+        .pricing-card {
+            background-color: var(--color-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .pricing-card.highlighted {
+            border: 2px solid var(--color-accent);
+        }
+
+        .pricing-card h3 {
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .pricing-card .price {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h1-desktop);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pricing-card .price .price-display {
+            font-size: inherit; /* Inherit from .price */
+        }
+
+        .pricing-card .price .price-period {
+            font-size: var(--font-size-body-medium-desktop);
+            color: var(--color-text-secondary);
+            margin-left: var(--spacing-xs);
+            align-self: flex-end; /* Align to bottom of price */
+            padding-bottom: 8px; /* Adjust for visual alignment */
+        }
+
+        .pricing-card .body-small {
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-lg);
+            flex-grow: 1; /* Push button to bottom */
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: var(--spacing-lg);
+            text-align: left;
+        }
+
+        .pricing-card li {
+            font-family: var(--font-body);
+            font-size: var(--font-size-body-medium-desktop);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pricing-card li svg {
+            color: var(--color-primary);
+            margin-right: var(--spacing-xs);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            margin-top: auto; /* Push button to bottom */
+        }
+
+        /* 7. Contact Section */
+        .contact {
+            background-color: var(--color-background);
+        }
+
+        .contact h2 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact .body-large {
+            max-width: 800px;
+            margin: var(--spacing-md) auto var(--spacing-xl) auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: var(--spacing-lg);
+            grid-template-columns: 1fr; /* Mobile: 1 column */
+        }
+
+        @media (min-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: repeat(2, 1fr); /* Desktop: 2 columns */
+            }
+        }
+
+        .contact-form-container {
+            background-color: var(--color-secondary);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text-primary);
+            font-weight: 500;
+            font-size: var(--font-size-body-small-desktop);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            background-color: var(--color-background);
+            border: 1px solid var(--color-border);
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-sm) var(--spacing-md);
+            color: var(--color-text-primary);
+            font-family: var(--font-body);
+            font-size: var(--font-size-body-medium-desktop);
+            width: 100%;
+            margin-bottom: var(--spacing-md);
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .contact-form input::placeholder,
+        .contact-form textarea::placeholder {
+            color: rgba(var(--color-text-secondary), 0.6);
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--color-primary);
+            box-shadow: var(--shadow-input-focus);
+            outline: none;
+        }
+
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .contact-info-container {
+            padding: var(--spacing-lg);
+        }
+
+        .contact-info-container h3 {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-info-item {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .contact-info-item strong {
+            display: block;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .contact-info-item a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .contact-info-item a:hover {
+            text-decoration: underline;
+        }
+
+        .faq-list {
+            margin-top: var(--spacing-lg);
+        }
+
+        .faq-list h4 {
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+        }
+
+        .faq-item {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .faq-item strong {
+            display: block;
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        /* 8. Footer Section */
+        .footer {
+            background-color: var(--color-secondary);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: grid;
+            gap: var(--spacing-lg);
+            grid-template-columns: 1fr;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1.5fr 1fr 1fr 1.5fr; /* Logo, Nav, Social, Copyright */
+                text-align: left;
+            }
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: var(--font-size-h3-desktop);
+            font-weight: 700;
+            color: var(--color-text-primary);
+            text-decoration: none;
+            margin-bottom: var(--spacing-lg);
+            display: inline-block; /* For text-align center on mobile */
+        }
+
+        @media (min-width: 768px) {
+            .footer-logo {
+                margin-bottom: 0;
+            }
+        }
+
+        .footer-nav h4, .footer-social h4 {
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-nav ul {
+            padding: 0;
+        }
+
+        .footer-nav li {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer-nav a {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-body-medium-desktop);
+            transition: color 0.3s ease;
+        }
+
+        .footer-nav a:hover {
+            color: var(--color-primary);
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        @media (min-width: 768px) {
+            .social-icons {
+                justify-content: flex-start;
+                margin-bottom: 0;
+            }
+        }
+
+        .social-icon {
+            color: var(--color-text-secondary);
+            font-size: 24px;
+            transition: color 0.3s ease, transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-icon:hover {
+            color: var(--color-primary);
+            transform: translateY(-2px);
+        }
+
+        .copyright {
+            font-size: var(--font-size-body-small-desktop);
+            color: var(--color-text-secondary);
+            margin-top: var(--spacing-lg);
+            grid-column: 1 / -1; /* Span all columns on desktop */
+        }
+
+        @media (min-width: 768px) {
+            .copyright {
+                margin-top: 0;
+                text-align: left;
+            }
+        }
+
+        /* Simple SVG Icons (for features and pricing) */
+        .icon-chart-line, .icon-book, .icon-target, .icon-lightbulb, .icon-globe, .icon-cloud, .icon-check {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.125em;
+            fill: currentColor;
+        }
+        .icon-chart-line { /* Represents Advanced Analytics */
+            width: 1.2em; height: 1.2em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 3v18h18'/%3E%3Cpath d='M18.7 8.7l-3.9 3.9-2.2-2.2-4.2 4.2-2.8-2.8'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-book { /* Represents Trade Logging */
+            width: 1.2em; height: 1.2em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20'/%3E%3Cpath d='M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-target { /* Represents Performance Tracking */
+            width: 1.2em; height: 1.2em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Ccircle cx='12' cy='12' r='6'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-lightbulb { /* Represents Journaling & Insights */
+            width: 1.2em; height: 1.2em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6'/%3E%3Cpath d='M10 22h4'/%3E%3Cpath d='M12 2C7.8 2 4.5 5.3 4.5 9.5c0 3.8 2.9 6.7 5.5 7.2V18h4v-1.3c2.6-.5 5.5-3.4 5.5-7.2C19.5 5.3 16.2 2 12 2z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-globe { /* Represents Multi-Asset Support */
+            width: 1.2em; height: 1.2em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20z'/%3E%3Cpath d='M2 12h20'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-cloud { /* Represents Secure Cloud Storage */
+            width: 1.2em; height: 1.2em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-check { /* For list items */
+            width: 1em; height: 1em;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300C896' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-twitter, .icon-linkedin, .icon-facebook {
+            display: inline-block;
+            width: 1.2em;
+            height: 1.2em;
+            vertical-align: middle;
+            fill: currentColor;
+        }
+        .icon-twitter {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c11.5 1.4 17-5.8 17-11.6v-.4C22.6 6.5 23 3.3 23 3z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-linkedin {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z'/%3E%3Crect x='2' y='9' width='4' height='12'/%3E%3Ccircle cx='4' cy='4' r='2'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+        .icon-facebook {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="#hero" class="logo">TradeJournal</a>
+            <nav class="main-nav" id="main-nav">
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-cta">
+                    <a href="#" class="btn btn-primary">Sign Up</a>
+                </div>
+            </nav>
+            <div class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero scroll-reveal">
+            <div class="hero-content section-container">
+                <h1>Master Your Trades, Track Your Progress.</h1>
+                <p class="body-large">A modern trading journal designed to give you clarity and an edge in the markets.</p>
+                <div class="hero-actions">
+                    <a href="#" class="btn btn-primary">Start Free Trial</a>
+                    <a href="#features" class="btn btn-secondary">Learn More</a>
+                </div>
+                <div class="hero-image-container">
+                    <div class="hero-image"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features section-container scroll-reveal">
+            <div class="text-center">
+                <h2>Powerful Features to Elevate Your Trading</h2>
+                <p class="body-large">Gain deep insights into your performance with our intuitive tools.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-card-icon"><span class="icon-chart-line"></span></div>
+                    <h3>Advanced Analytics</h3>
+                    <p class="body-medium">Visualize your performance with detailed charts and metrics, identifying strengths and weaknesses.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><span class="icon-book"></span></div>
+                    <h3>Effortless Trade Logging</h3>
+                    <p class="body-medium">Record every trade with custom tags, notes, and screenshots for comprehensive review.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><span class="icon-target"></span></div>
+                    <h3>Performance Tracking</h3>
+                    <p class="body-medium">Monitor key metrics like R-multiple, win rate, and average gain/loss to refine your strategy.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><span class="icon-lightbulb"></span></div>
+                    <h3>Journaling & Insights</h3>
+                    <p class="body-medium">Reflect on your decisions, emotional state, and market conditions to foster continuous improvement.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><span class="icon-globe"></span></div>
+                    <h3>Multi-Asset Support</h3>
+                    <p class="body-medium">Track stocks, forex, crypto, commodities, and more in one unified, powerful platform.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-card-icon"><span class="icon-cloud"></span></div>
+                    <h3>Secure Cloud Storage</h3>
+                    <p class="body-medium">Your valuable trading data is safe, secure, and accessible from any device, anywhere.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="pricing section-container scroll-reveal">
+            <div class="text-center">
+                <h2>Simple Pricing, Powerful Results</h2>
+                <p class="body-large">Choose a plan that fits your trading journey.</p>
+            </div>
+            <div class="billing-toggle">
+                <span id="monthly-text" class="billing-toggle-label active">Monthly</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="pricing-toggle">
+                    <span class="slider"></span>
+                </label>
+                <span id="annual-text" class="billing-toggle-label">Annually <span class="body-small">(Save 20%)</span></span>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card" data-monthly-price="19" data-annual-price="199">
+                    <h3>Starter</h3>
+                    <div class="price">
+                        <span class="price-display">$19</span><span class="price-period">/month</span>
+                    </div>
+                    <p class="body-small">Perfect for new traders looking to get organized.</p>
+                    <ul>
+                        <li><span class="icon-check"></span> Basic Analytics</li>
+                        <li><span class="icon-check"></span> Up to 100 Trades/Month</li>
+                        <li><span class="icon-check"></span> Standard Support</li>
+                        <li><span class="icon-check"></span> Basic Journaling</li>
+                    </ul>
+                    <a href="#" class="btn btn-teal">Choose Plan</a>
+                </div>
+                <div class="pricing-card highlighted" data-monthly-price="39" data-annual-price="399">
+                    <h3>Pro</h3>
+                    <div class="price">
+                        <span class="price-display">$39</span><span class="price-period">/month</span>
+                    </div>
+                    <p class="body-small">Unlock advanced insights for serious growth.</p>
+                    <ul>
+                        <li><span class="icon-check"></span> Advanced Analytics</li>
+                        <li><span class="icon-check"></span> Unlimited Trades</li>
+                        <li><span class="icon-check"></span> Priority Support</li>
+                        <li><span class="icon-check"></span> Custom Tags & Filters</li>
+                        <li><span class="icon-check"></span> Multi-Asset Tracking</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">Choose Plan</a>
+                </div>
+                <div class="pricing-card" data-monthly-price="79" data-annual-price="799">
+                    <h3>Ultimate</h3>
+                    <div class="price">
+                        <span class="price-display">$79</span><span class="price-period">/month</span>
+                    </div>
+                    <p class="body-small">The complete toolkit for professional traders.</p>
+                    <ul>
+                        <li><span class="icon-check"></span> All Pro Features</li>
+                        <li><span class="icon-check"></span> AI-Powered Insights</li>
+                        <li><span class="icon-check"></span> Dedicated Account Manager</li>
+                        <li><span class="icon-check"></span> API Access</li>
+                        <li><span class="icon-check"></span> Custom Reporting</li>
+                    </ul>
+                    <a href="#" class="btn btn-teal">Choose Plan</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact section-container scroll-reveal">
+            <div class="text-center">
+                <h2>Get in Touch</h2>
+                <p class="body-large">Have questions? We're here to help.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-form-container">
+                    <form id="contact-form" class="contact-form">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your Name" required>
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com" required>
+
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" placeholder="Regarding your service..." required>
+
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="How can we help you?" required></textarea>
+
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info-container">
+                    <h3>Contact Information</h3>
+                    <div class="contact-info-item">
+                        <strong>Email Us:</strong>
+                        <p class="body-medium"><a href="mailto:support@tradejournal.com">support@tradejournal.com</a></p>
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Call Us:</strong>
+                        <p class="body-medium"><a href="tel:+18001234567">+1 (800) 123-4567</a></p>
+                    </div>
+                    <div class="contact-info-item">
+                        <strong>Our Office:</strong>
+                        <p class="body-medium">123 Trading St, Suite 400<br>Financial City, FC 12345</p>
+                    </div>
+
+                    <div class="faq-list">
+                        <h4>Frequently Asked Questions</h4>
+                        <div class="faq-item">
+                            <strong>How does the free trial work?</strong>
+                            <p class="body-medium">Our free trial gives you full access to Pro features for 14 days, no credit card required. Explore all the tools before committing.</p>
+                        </div>
+                        <div class="faq-item">
+                            <strong>Is my data secure?</strong>
+                            <p class="body-medium">Absolutely. We use industry-standard encryption and security protocols to ensure your trading data is always safe and private.</p>
+                        </div>
+                        <div class="faq-item">
+                            <strong>Can I upgrade/downgrade my plan?</strong>
+                            <p class="body-medium">Yes, you can easily upgrade or downgrade your plan at any time directly from your account dashboard.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <a href="#hero" class="footer-logo">TradeJournal</a>
+                <p class="copyright body-small">© 2023 TradeJournal. All rights reserved.</p>
+            </div>
+            <div class="footer-col footer-nav">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-nav">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Twitter"><span class="icon-twitter"></span></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><span class="icon-linkedin"></span></a>
+                    <a href="#" class="social-icon" aria-label="Facebook"><span class="icon-facebook"></span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth Scroll Navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                        // Close mobile nav if open
+                        if (document.body.classList.contains('nav-open')) {
+                            document.body.classList.remove('nav-open');
+                            document.getElementById('main-nav').classList.remove('active');
+                            document.getElementById('nav-toggle').classList.remove('active');
+                        }
+                    }
+                });
+            });
+
+            // Mobile Navigation Toggle
+            const navToggle = document.getElementById('nav-toggle');
+            const mainNav = document.getElementById('main-nav');
+
+            navToggle.addEventListener('click', () => {
+                document.body.classList.toggle('nav-open');
+                mainNav.classList.toggle('active');
+                navToggle.classList.toggle('active');
+            });
+
+            // Close mobile nav when clicking outside (optional, but good UX)
+            document.body.addEventListener('click', (e) => {
+                if (document.body.classList.contains('nav-open') &&
+                    !mainNav.contains(e.target) &&
+                    !navToggle.contains(e.target)) {
+                    document.body.classList.remove('nav-open');
+                    mainNav.classList.remove('active');
+                    navToggle.classList.remove('active');
+                }
+            });
+
+
+            // Pricing Toggle Logic
+            const pricingToggle = document.getElementById('pricing-toggle');
+            const monthlyText = document.getElementById('monthly-text');
+            const annualText = document.getElementById('annual-text');
+            const pricingCards = document.querySelectorAll('.pricing-card');
+
+            const updatePricing = () => {
+                const isAnnual = pricingToggle.checked;
+
+                if (isAnnual) {
+                    monthlyText.classList.remove('active');
+                    annualText.classList.add('active');
+                } else {
+                    monthlyText.classList.add('active');
+                    annualText.classList.remove('active');
+                }
+
+                pricingCards.forEach(card => {
+                    const monthlyPrice = card.dataset.monthlyPrice;
+                    const annualPrice = card.dataset.annualPrice;
+                    const priceDisplay = card.querySelector('.price-display');
+                    const periodDisplay = card.querySelector('.price-period');
+
+                    if (isAnnual) {
+                        priceDisplay.textContent = `$${annualPrice}`;
+                        periodDisplay.textContent = '/year';
+                    } else {
+                        priceDisplay.textContent = `$${monthlyPrice}`;
+                        periodDisplay.textContent = '/month';
+                    }
+                });
+            };
+
+            pricingToggle.addEventListener('change', updatePricing);
+            // Initialize pricing display on load
+            updatePricing();
+
+            // Scroll Reveal Animation
+            const scrollRevealSections = document.querySelectorAll('.scroll-reveal');
+
+            const observerOptions = {
+                root: null, // viewport
+                rootMargin: '0px',
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target); // Stop observing once animated
+                    }
+                });
+            }, observerOptions);
+
+            scrollRevealSections.forEach(section => {
+                observer.observe(section);
+            });
+
+            // Form Submission (Client-side only)
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault(); // Prevent actual form submission
+                    alert('Thank you for your message! We will get back to you shortly.');
+                    this.reset(); // Clear the form fields
+                });
+            }
+        });
+    </script>
+</body>
+</html>
